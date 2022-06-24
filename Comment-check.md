@@ -22,7 +22,7 @@ A `Promise` that resolves with a `CheckResult` value indicating whether the give
 
 > A comment classified as pervasive spam can be safely discarded.
 
-The promise rejects with a `BadRequest` error when an issue occurs.
+The promise rejects with an `Error` when an issue occurs.
 The error `message` usually includes some debug information, provided by the `X-akismet-debug-help` HTTP header,
 about what exactly was invalid about the call.
 
