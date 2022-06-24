@@ -30,14 +30,22 @@ It can also rejects with a custom error code and message (respectively provided 
 
 ```javascript
 import console from "node:console";
-import {Blog, Client} from "@cedx/akismet";
+import {Author, Blog, Client, Comment} from "@cedx/akismet";
 
 try {
   const blog = new Blog({url: "https://www.yourblog.com"});
   const client = new Client("123YourAPIKey", blog);
 
-  const isValid = await client.verifyKey();
-  console.log(isValid ? "The API key is valid." : "The API key is invalid.");
+  const comment = new Comment({
+    content: "I'm testing out the Service API.",
+    author: new Author({
+      ipAddress: "192.168.123.456",
+      userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/102.0.0.0 Safari/537.36"
+    })
+  });
+
+  await client.submitHam(comment);
+  console.log("The comment was successfully submitted as ham.");
 }
 
 catch (error) {
