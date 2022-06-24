@@ -1,23 +1,29 @@
-The normal way of installing [Akismet.js](https://npmjs.org/package/akismet-js) package is to use [npm](https://npmjs.org) package manager.
+## Requirements
+Before installing **Akismet for JS**, you need to make sure you have [Node.js](https://nodejs.org)
+and [npm](https://www.npmjs.com), the Node.js package manager, up and running.
+		
+You can verify if you're already good to go with the following commands:
 
-## 1. Depend on it
-Add this to your project's `package.json` file:
-```json
-{
-  "dependencies": {
-    "akismet-js": "*"
-  }
-}
-```
-
-## 2. Install it
-From the command line, run:
 ```shell
-$ npm install
+node --version
+# v18.4.0
+
+npm --version
+# 8.12.1
 ```
-	
-## 3. Import it
-Now in your JavaScript code, you can use:
+
+## Installing with npm package manager
+
+### 1. Install it
+From a command prompt, run:
+
+```shell
+npm install @cedx/akismet
+```
+
+### 2. Import it
+Now in your [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) code, you can use:
+
 ```js
-var akismet = require('akismet-js');
+import * as akismet from "@cedx/akismet";
 ```
