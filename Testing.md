@@ -34,23 +34,21 @@ and all other required fields populated with typical values.
 The Akismet API will always return a `CheckResult.ham` response. Any other response indicates a data or communication problem.
 
 ```javascript
-import akismet.Author;
-import akismet.Blog;
-import akismet.Client;
-import akismet.Comment;
+import console from "node:console";
+import {Author, AuthorRole, Blog, Client, Comment} from "@cedx/akismet";
 
-  final comment = new Comment({
-    content: "A user comment.",
-    author: new Author({
-      ipAddress: "127.0.0.1",
-      role: Administrator,
-      userAgent: "Mozilla/5.0"
-    })
-  });
+const comment = new Comment({
+  content: "A user comment.",
+  author: new Author({
+    ipAddress: "127.0.0.1",
+    role: AuthorRole.administrator,
+    userAgent: "Mozilla/5.0"
+  })
+});
 
-  new Client("123YourAPIKey", new Blog({url: "https://www.yourblog.com"}))
-    .checkComment(comment)
-    .next(result -> trace('It should be "CheckResult.ham": $result'));
+const blog = new Blog({url: "https://www.yourblog.com"})
+const result = await new Client("123YourAPIKey", blog).checkComment(comment);
+console.log(`It should be "CheckResult.ham": ${result}`);
 ```
 
 ## Automated testing
