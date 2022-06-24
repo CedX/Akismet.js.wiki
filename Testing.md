@@ -10,23 +10,21 @@ The Akismet API will always return a `CheckResult.spam` response to a valid requ
 If you receive anything else, something is wrong in your client, data, or communications.
 
 ```javascript
-import akismet.Author;
-import akismet.Blog;
-import akismet.Client;
-import akismet.Comment;
+import console from "node:console";
+import {Author, Blog, Client, Comment} from "@cedx/akismet";
 
-  final comment = new Comment({
-    content: "A user comment.",
-    author: new Author({
-      ipAddress: "127.0.0.1",
-      name: "viagra-test-123",
-      userAgent: "Mozilla/5.0"
-    })
-  });
+const comment = new Comment({
+  content: "A user comment.",
+  author: new Author({
+    ipAddress: "127.0.0.1",
+    name: "viagra-test-123",
+    userAgent: "Mozilla/5.0"
+  })
+});
 
-  new Client("123YourAPIKey", new Blog({url: "https://www.yourblog.com"}))
-    .checkComment(comment)
-    .next(result -> trace('It should be "CheckResult.spam": $result'));
+const blog = new Blog({url: "https://www.yourblog.com"})
+const result = await new Client("123YourAPIKey", blog).checkComment(comment);
+console.log(`It should be "CheckResult.spam": ${result}`);
 ```
 
 ## Simulate a negative result (ham)
