@@ -58,19 +58,16 @@ That will tell Akismet not to change its behaviour based on those API calls: the
 That means your tests will be somewhat repeatable, in the sense that one test won't influence subsequent calls.
 
 ```javascript
-import akismet.Author;
-import akismet.Blog;
-import akismet.Client;
-import akismet.Comment;
+import {Author, Blog, Client, Comment} from "@cedx/akismet";
 
-  final blog = new Blog({url: "https://www.yourblog.com"});
-  final client = new Client("123YourAPIKey", blog, {isTest: true});
+const blog = new Blog({url: "https://www.yourblog.com"});
+const client = new Client("123YourAPIKey", blog, {isTest: true});
 
-  final comment = new Comment({
-    content: "A user comment.",
-    author: new Author({ipAddress: "127.0.0.1", userAgent: "Mozilla/5.0"})
-  });
+const comment = new Comment({
+  content: "A user comment.",
+  author: new Author({ipAddress: "127.0.0.1", userAgent: "Mozilla/5.0"})
+});
 
-  // It should not influence subsequent calls.
-  client.checkComment(comment);
+// It should not influence subsequent calls.
+client.checkComment(comment);
 ```
