@@ -6,16 +6,15 @@ and drawing the wrong conclusions about Akismet's accuracy.
 Make a [comment check](Comment-check) API call with the `Author.name` set to `"viagra-test-123"`
 or `Author.email` set to `"akismet-guaranteed-spam@example.com"`. Populate all other required fields with typical values.
 
-The Akismet API will always return a `CheckResult.Spam` response to a valid request with one of those values.
+The Akismet API will always return a `CheckResult.spam` response to a valid request with one of those values.
 If you receive anything else, something is wrong in your client, data, or communications.
 
-```haxe
+```javascript
 import akismet.Author;
 import akismet.Blog;
 import akismet.Client;
 import akismet.Comment;
 
-function main() {
   final comment = new Comment({
     content: "A user comment.",
     author: new Author({
@@ -27,23 +26,21 @@ function main() {
 
   new Client("123YourAPIKey", new Blog({url: "https://www.yourblog.com"}))
     .checkComment(comment)
-    .next(result -> trace('It should be "CheckResult.Spam": $result'));
-}
+    .next(result -> trace('It should be "CheckResult.spam": $result'));
 ```
 
 ## Simulate a negative result (ham)
 Make a [comment check](Comment-check) API call with the `Author.role` set to `"administrator"`
 and all other required fields populated with typical values.
 
-The Akismet API will always return a `CheckResult.Ham` response. Any other response indicates a data or communication problem.
+The Akismet API will always return a `CheckResult.ham` response. Any other response indicates a data or communication problem.
 
-```haxe
+```javascript
 import akismet.Author;
 import akismet.Blog;
 import akismet.Client;
 import akismet.Comment;
 
-function main() {
   final comment = new Comment({
     content: "A user comment.",
     author: new Author({
@@ -55,8 +52,7 @@ function main() {
 
   new Client("123YourAPIKey", new Blog({url: "https://www.yourblog.com"}))
     .checkComment(comment)
-    .next(result -> trace('It should be "CheckResult.Ham": $result'));
-}
+    .next(result -> trace('It should be "CheckResult.ham": $result'));
 ```
 
 ## Automated testing
@@ -65,13 +61,12 @@ Enable the `Client.isTest` option in your tests.
 That will tell Akismet not to change its behaviour based on those API calls: they will have no training effect.
 That means your tests will be somewhat repeatable, in the sense that one test won't influence subsequent calls.
 
-```haxe
+```javascript
 import akismet.Author;
 import akismet.Blog;
 import akismet.Client;
 import akismet.Comment;
 
-function main() {
   final blog = new Blog({url: "https://www.yourblog.com"});
   final client = new Client("123YourAPIKey", blog, {isTest: true});
 
@@ -82,5 +77,4 @@ function main() {
 
   // It should not influence subsequent calls.
   client.checkComment(comment);
-}
 ```
