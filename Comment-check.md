@@ -66,4 +66,4 @@ catch (error) {
 }
 ```
 
-See the [API reference](https://cedx.github.io/akismet.js) of this library for detailed information about the `Author` and `Comment` classes, and their properties.
+See the [API reference](https://docs.belin.io/akismet.js) of this library for detailed information about the `Author` and `Comment` classes, and their properties.
