@@ -1,6 +1,6 @@
 This call is for submitting comments that weren't marked as spam but should have been.
 
-```javascript
+```ts
 Client.submitSpam(comment: Comment): Promise<void>
 ```
 
@@ -10,13 +10,14 @@ to the original [comment check](Comment-check) API calls made when the content w
 to be available for [submit spam](Submit-spam) and [submit ham](Submit-ham) calls (most comment systems and forums will not store all metadata),
 you should ensure that the values that you do send match those of the original content.
 
-See the [Akismet API documentation](https://akismet.com/development/api/#submit-spam) for more information.
+See the [Akismet API documentation](https://akismet.com/developers/detailed-docs/submit-spam-missed-spam) for more information.
 
 ## Parameters
 
 ### **comment**: Comment
 The user's `Comment` to be submitted, incorrectly classified as ham.
 
+> [!NOTE]
 > Ideally, it should be the same object as the one passed to the original [comment check](Comment-check) API call.
 
 ## Return value
@@ -26,11 +27,12 @@ The promise rejects with an `Error` when an issue occurs.
 The error `message` usually includes some debug information, provided by the `X-akismet-debug-help` HTTP header,
 about what exactly was invalid about the call.
 
-It can also rejects with a custom error code and message (respectively provided by the `X-akismet-alert-code` and `X-akismet-alert-msg` headers). See [Response Error Codes](https://akismet.com/development/api/#error-codes) for more information.
+It can also reject with a custom error code and message (respectively provided by the `X-akismet-alert-code` and `X-akismet-alert-msg` headers).
+See [Response Error Codes](https://akismet.com/developers/detailed-docs/errors) for more information.
 
 ## Example
 
-```javascript
+```js
 import console from "node:console";
 import {Author, Blog, Client, Comment} from "@cedx/akismet";
 
@@ -49,8 +51,8 @@ try {
   await client.submitSpam(comment);
   console.log("The comment was successfully submitted as spam.");
 }
-
 catch (error) {
-  console.log(`An error occurred: ${error}`);
+	const message = error instanceof Error ? error.message : String(error);
+	console.log(`An error occurred: ${message}`);
 }
 ```
