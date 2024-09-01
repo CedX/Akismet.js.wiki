@@ -50,7 +50,7 @@ try {
   console.log("The comment was successfully submitted as ham.");
 }
 catch (error) {
-	const message = error instanceof Error ? error.message : String(error);
-	console.log(`An error occurred: ${message}`);
+  const message = error instanceof Error ? error.message : String(error);
+  console.log(`An error occurred: ${message}`);
 }
 ```
