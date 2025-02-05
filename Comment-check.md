@@ -67,5 +67,5 @@ catch (error) {
 }
 ```
 
-See the [source code](https://github.com/cedx/akismet.js/tree/main/src) for detailed information
-about the `Author` and `Comment` classes, and their properties.
+See the [API reference](https://cedx.github.io/akismet.js) or [source code](https://github.com/cedx/akismet.js/tree/main/src) for detailed information
+about the `Author`, `Blog` and `Comment` classes, and their properties.
