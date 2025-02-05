@@ -22,3 +22,6 @@ There are three different types of calls to [Akismet](https://akismet.com):
 3. [Submit spam](Submit-spam) and [submit ham](Submit-ham) are follow-ups to let Akismet know when it got something wrong (missed spam and false positives). These are very important, and you shouldn't develop using the Akismet API without a facility to include reporting missed spam and false positives.
 
 Before integrating this library into your application, you should [test your API calls](Testing) to ensure a proper usage.
+
+## See also
+- [API reference](https://cedx.github.io/akismet.js)
