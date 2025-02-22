@@ -22,7 +22,7 @@ const comment = new Comment({
   })
 });
 
-const blog = new Blog({url: "https://www.yourblog.com"})
+const blog = new Blog({url: "https://www.yourblog.com"});
 const result = await new Client("123YourAPIKey", blog).checkComment(comment);
 console.log(`It should be "CheckResult.spam": ${result}`);
 ```
@@ -46,7 +46,7 @@ const comment = new Comment({
   })
 });
 
-const blog = new Blog({url: "https://www.yourblog.com"})
+const blog = new Blog({url: "https://www.yourblog.com"});
 const result = await new Client("123YourAPIKey", blog).checkComment(comment);
 console.log(`It should be "CheckResult.ham": ${result}`);
 ```
