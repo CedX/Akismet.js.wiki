@@ -51,6 +51,6 @@ try {
 }
 catch (error) {
   const message = error instanceof Error ? error.message : String(error);
-  console.log(error instanceof Error ? error.message : error);
+  console.error(error instanceof Error ? error.message : error);
 }
 ```
