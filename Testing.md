@@ -69,5 +69,5 @@ const comment = new Comment({
 });
 
 // It should not influence subsequent calls.
-client.checkComment(comment);
+await client.checkComment(comment);
 ```
