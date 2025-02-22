@@ -41,5 +41,5 @@ catch (error) {
 }
 ```
 
-See the [API reference](https://cedx.github.io/lcov.js) or the [source code](https://github.com/cedx/akismet.js/tree/main/src) for detailed information
+See the [API reference](https://cedx.github.io/akismet.js) or the [source code](https://github.com/cedx/akismet.js/tree/main/src) for detailed information
 about the `Client` and `Blog` classes, and their properties and methods.
